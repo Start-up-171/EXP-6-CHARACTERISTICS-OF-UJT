@@ -18,57 +18,37 @@ When the device is turned on, holes move from emitter to base resulting in a cur
 Reference circuit diagram reproduced from the supplied record.
 5. UJT EQUIVALENT CIRCUIT
 The UJT equivalent circuit consists of the inter-base resistance RBB divided into two portions, RB1 and RB2, with the emitter PN junction represented by a diode.
+<img width="1907" height="1011" alt="exp 6 1 " src="https://github.com/user-attachments/assets/428abdb9-a6e3-4303-beae-21ef72ee27d4" />
+
 6. UJT CHARACTERISTIC CURVE
 The emitter characteristic is plotted between emitter voltage VE and emitter current IE. The curve contains the cut-off region, peak point, negative resistance region, valley point and saturation region.
- 
+ <img width="1904" height="1001" alt="exp 6" src="https://github.com/user-attachments/assets/664ae52a-91c7-459f-9cf3-c162f6a30f3d" />
+ <img width="1907" height="1001" alt="exp 6 2" src="https://github.com/user-attachments/assets/4680645f-f0a4-47b2-9754-6fc41f7bfd95" />
+
+
 Reference model graph from the supplied record.
 7. PROCEDURE
-1. Set up the circuit as shown in the circuit diagram.
-2. Give the power supply.
-3. By varying the input power supply, take the values of voltage (VE) and current (IE).
-4. Plot the graph between VE and IE.
-5. Find the intrinsic stand-off ratio from the graph.
-8. FORMULA
-VBB = 12 V
-VP = VD + ηVBB
-Therefore, η = (VP − VD) / VBB
-Find the value of VP from the graph and calculate η. Similarly, determine the intrinsic stand-off ratio for all values of VBB.
-9. OBSERVATION
 
-Simulation Results:
+* 2N2646 UJT Model - LTspice 26
 
+.SUBCKT X2N2646 1 2 3
 
+DE 1 4 EMITTER
+VE 4 5 DC 0
+HVE 6 0 VE 1K
+RVE 0 6 1MEG
+BBB 5 7 I=0.00028*V(5,7)+0.00575*V(5,7)*V(6)
+CBB 5 7 35P
 
+RB1 7 2 RMOD 38.15
+RB2 3 5 RMOD 2.518K
 
-For VBB = 5 V and VBB = 8 V
-VBB = 5 V		VBB = 8 V	
-VE (V)	IE (mA)	VE (V)	IE (mA)
-			
-			
-			
-			
-			
-			
-			
-			
-			
-			
-			
-			
-			
-			
-			
-			
-10. CALCULATION
+.MODEL RMOD R (R=1 TC1=0.01)
+.MODEL EMITTER D (IS=21.3P N=1.8)
+
+.ENDS X2N2646
 
 
-
-For VBB = 5 V:
-Peak voltage, VP = 3.3 V
-Diode voltage, VD = 3.3 − 2.8 = 0.5 V
-η = (VP − VD) / VBB
-η = (3.3 − 0.5) / 5 = 2.8 / 5 = 0.56
-Therefore, η = 0.56
 11. RESULT
 The characteristics of UJT were plotted and the intrinsic stand-off ratio was found.
 Intrinsic stand-off ratio, η = 0.56
